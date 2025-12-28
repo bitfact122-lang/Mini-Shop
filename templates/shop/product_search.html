@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+
+{% block content %}
+
+<h1 class="text-2xl font-bold mb-4">
+    Search Results{% if query %} for "{{ query }}"{% endif %}
+</h1>
+
+{% if products %}
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+    {% for product in products %}
+    <div class="border rounded-lg p-4 shadow hover:shadow-lg transition">
+        <div class="h-48 flex items-center justify-center bg-gray-100">
+            {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" class="max-h-40">
+            {% else %}
+            <img src="{% static 'img/placeholder.png' %}" alt="placeholder" class="max-h-40">
+            {% endif %}
+        </div>
+        <h2 class="text-lg font-semibold mt-2">
+            <a href="{% url 'shop:product_detail' product.slug %}" class="hover:text-blue-600 transition">
+                {{ product.name }}
+            </a>
+        </h2>
+        <p class="text-gray-700 mt-1">{{ product.price }} Toman</p>
+        <a href="{% url 'cart:cart_detail' %}" class="mt-2 inline-block px-3 py-1 bg-blue-600 text-white rounded hover:bg-blue-500 transition">Add to Cart</a>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="text-gray-600">No products found{% if query %} for "{{ query }}"{% endif %}.</p>
+{% endif %}
+
+{% endblock %}

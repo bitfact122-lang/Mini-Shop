@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Category: {{ category.name }}</h1>
+
+{% for product in products %}
+    <div style="margin-bottom:20px;">
+        <a href="{{ product.get_absolute_url }}">{{ product.name }}</a>
+        — {{ product.price }} Toman
+    </div>
+{% endfor %}
+
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>User Profile</h2>
+
+<p><strong>Username:</strong> {{ request.user.username }}</p>
+<p><strong>Email:</strong> {{ request.user.email }}</p>
+<p><strong>Joined:</strong> {{ request.user.date_joined }}</p>
+
+<br>
+
+{% comment %} <a href="{% url 'accounts:logout' %}">Logout</a> {% endcomment %}
+<form action="/accounts/logout/" method="post" style="display:inline;">
+    {% csrf_token %}
+    <button type="submit">Logout</button>
+</form>
+
+
+{% endblock %}

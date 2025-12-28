@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Login</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <div>
+        <label>Username</label><br>
+        <input type="text" name="username" required>
+    </div>
+    <div>
+        <label>Password</label><br>
+        <input type="password" name="password" required>
+    </div>
+    <button type="submit">Login</button>
+</form>
+<p>Dont have an account? <a href="{% url 'accounts:signup' %}">Sign up</a></p>
+{% endblock %}

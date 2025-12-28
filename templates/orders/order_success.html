@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<h1>Order Success</h1>
+
+<p>Thank you, {{ order.user.username }}! Your order #{{ order.id }} has been placed.</p>
+<p>Total Price: {{ order.total_price }} Toman</p>
+<a href="{% url 'shop:product_list' %}" class="btn btn-primary">Back to Shop</a>
+{% endblock %}

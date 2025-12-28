@@ -1,0 +1,111 @@
+// {
+//     "terminal.integrated.defaultProfile.windows": "Command Prompt",
+//     "python.defaultInterpreterPath": "D:\\python\\django\\env\\Scripts\\python.exe",
+
+
+//     // فعال‌سازی Emmet برای تکمیل تگ‌ها با Tab
+//     "emmet.triggerExpansionOnTab": true,
+
+//     // تعریف اینکه کدوم زبان‌ها باید مثل HTML رفتار کنن
+//     "emmet.includeLanguages": {
+//         "html": "html",
+//         "django-html": "html",
+//         "jinja-html": "html"
+//     },
+
+//     // پیشنهادات سریع برای Emmet و editor
+//     "editor.quickSuggestions": {
+//         "other": true,
+//         "comments": false,
+//         "strings": true
+//     },
+//     "editor.suggest.showWords": true,
+//     "editor.suggest.showSnippets": true,
+//     "editor.suggest.snippetsPreventQuickSuggestions": false,
+
+//     // اطمینان از اینکه فایل‌های قالب Django هم HTML شناخته بشن
+//     "files.associations": {
+//         "*.html": "django-html",
+//         "*.htm": "html",
+//         "*.jinja": "html",
+//         "*.jinja2": "html",
+//         "*.tpl": "html",
+//         "*.djhtml": "django-html",
+//         "*.css": "css"
+//     },
+
+//     // تنظیمات برای شناسایی فایل‌های Django Template
+//     "python.autoComplete.extraPaths": [
+//         "./myproject"
+//     ],
+
+//     "editor.tabSize": 4,
+//     "editor.insertSpaces": true,
+
+//     // 🌈 تنظیمات مربوط به CSS و پیشنهاد رنگ‌ها
+//     "css.validate": true,
+//     "css.colorDecorators.enable": true,
+//     "editor.suggest.showColors": true,
+//     "editor.wordBasedSuggestions": "off",
+//     "editor.suggestSelection": "first",
+//     "html-css-class-completion.enable": true,
+//     "css.lint.unknownProperties": "warning"
+// }
+
+
+{
+    // تنظیمات پیش‌فرض ترمینال برای ویندوز
+    // "terminal.integrated.defaultProfile.windows": "Command Prompt",
+
+    // مسیر پیش‌فرض مفسر پایتون برای محیط مجازی
+    "python.defaultInterpreterPath": "D:\\python\\django\\env\\Scripts\\python.exe",
+
+    // فعال‌سازی Emmet برای تکمیل تگ‌ها با Tab
+    "emmet.triggerExpansionOnTab": true,
+
+    // تعریف اینکه کدوم زبان‌ها باید مثل HTML رفتار کنن
+    "emmet.includeLanguages": {
+        "html": "html",
+        "django-html": "html",
+        "jinja-html": "html"
+    },
+
+    // پیشنهادات سریع برای Emmet و editor
+    "editor.quickSuggestions": {
+        "other": true,
+        "comments": false,
+        "strings": true
+    },
+    "editor.suggest.showWords": true,
+    "editor.suggest.showSnippets": true,
+    "editor.suggest.snippetsPreventQuickSuggestions": false,
+
+    // اطمینان از اینکه فایل‌های قالب Django هم HTML شناخته بشن
+    "files.associations": {
+        "*.html": "django-html",
+        "*.htm": "html",
+        "*.jinja": "html",
+        "*.jinja2": "html",
+        "*.tpl": "html",
+        "*.djhtml": "django-html",
+        "*.css": "css"
+    },
+
+    // تنظیمات برای شناسایی فایل‌های Django Template
+    "python.autoComplete.extraPaths": [
+        "D:\\python\\django\\newsite"  // مسیر پروژه Django
+    ],
+
+    // تنظیمات تب‌ها و فاصله‌ها
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true,
+
+    // 🌈 تنظیمات مربوط به CSS و پیشنهاد رنگ‌ها
+    "css.validate": true,
+    "css.colorDecorators.enable": true,
+    "editor.suggest.showColors": true,
+    "editor.wordBasedSuggestions": "off",
+    "editor.suggestSelection": "first",
+    "html-css-class-completion.enable": true,
+    "css.lint.unknownProperties": "warning"
+}

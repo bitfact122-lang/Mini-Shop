@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block content %}
+
+<h1 class="text-2xl font-bold mb-4">Filter Products</h1>
+
+<form method="get" action="{% url 'shop:product_filter' %}" class="mb-6 flex gap-2 flex-wrap">
+    <select name="category" class="border px-2 py-1 rounded">
+        <option value="">All Categories</option>
+        {% for cat in categories %}
+            <option value="{{ cat.slug }}" {% if selected_category == cat.slug %}selected{% endif %}>{{ cat.name }}</option>
+        {% endfor %}
+    </select>
+
+    <input type="number" name="min_price" placeholder="Min Price" value="{{ min_price }}" class="border px-2 py-1 rounded">
+    <input type="number" name="max_price" placeholder="Max Price" value="{{ max_price }}" class="border px-2 py-1 rounded">
+    
+    <button type="submit" class="bg-blue-600 text-white px-4 py-1 rounded hover:bg-blue-500 transition">Filter</button>
+</form>
+
+{% if products %}
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+    {% for product in products %}
+    <div class="border rounded-lg p-4 shadow hover:shadow-lg transition">
+        <div class="h-48 flex items-center justify-center bg-gray-100">
+            {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" class="max-h-40">
+            {% else %}
+            <img src="{% static 'img/placeholder.png' %}" alt="placeholder" class="max-h-40">
+            {% endif %}
+        </div>
+        <h2 class="text-lg font-semibold mt-2">
+            <a href="{% url 'shop:product_detail' product.slug %}" class="hover:text-blue-600 transition">
+                {{ product.name }}
+            </a>
+        </h2>
+        <p class="text-gray-700 mt-1">{{ product.price }} Toman</p>
+        <a href="{% url 'cart:cart_detail' %}" class="mt-2 inline-block px-3 py-1 bg-blue-600 text-white rounded hover:bg-blue-500 transition">Add to Cart</a>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="text-gray-600">No products found.</p>
+{% endif %}
+
+{% endblock %}
